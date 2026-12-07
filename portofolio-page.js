@@ -4,7 +4,16 @@
 ================================================================ */
 
 /* ================================================================
-   1. HERO PHOTO — Loading state + fallback
+   1. PAGE LOADER + HERO PHOTO
+================================================================ */
+const pageLoader = document.getElementById('pageLoader');
+
+window.addEventListener('load', () => {
+  window.setTimeout(() => pageLoader?.classList.add('is-hidden'), 250);
+});
+
+/* ================================================================
+   2. HERO PHOTO — Loading state + fallback
 ================================================================ */
 const heroPhoto = document.querySelector('.hero-photo');
 

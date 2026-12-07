@@ -3,6 +3,53 @@
    style.css — Nexaverse Dark Theme (Cyan + Purple Glow)
 ================================================================ */
 
+/* ── PAGE LOADER ── */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-content: center;
+  gap: 14px;
+  background: var(--bg-base, #0b0c10);
+  text-align: center;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+.page-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.page-loader-mark {
+  color: #fff;
+  font: 800 34px/1 'Montserrat', sans-serif;
+  letter-spacing: 2px;
+}
+.page-loader-mark span { color: var(--cyan-400, #22d3ee); }
+.page-loader-line {
+  width: 150px;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.12);
+}
+.page-loader-line span {
+  display: block;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan-400), var(--purple-400));
+  animation: loaderProgress 1s ease-in-out infinite;
+}
+.page-loader p {
+  color: var(--text-muted, #4b5563);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+@keyframes loaderProgress {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(330%); }
+}
+
 /* ── RESET & BASE ── */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -456,6 +503,7 @@ body::after {
   position: relative;
   flex-shrink: 0;
   padding: 20px;
+  transform: translateY(-36px);
 }
 
 .hero-image-frame {
@@ -1327,6 +1375,7 @@ body::after {
   .hero-actions        { justify-content: center; }
   .hero-social         { justify-content: center; }
   .hero-description    { margin-left: auto; margin-right: auto; }
+  .hero-image-wrapper { transform: none; }
   .hero-image-frame    { width: 220px; height: 220px; }
   .hero-tagline        { font-size: 13px; }
 
