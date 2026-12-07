@@ -8,9 +8,24 @@
 ================================================================ */
 const pageLoader = document.getElementById('pageLoader');
 
-window.addEventListener('load', () => {
-  window.setTimeout(() => pageLoader?.classList.add('is-hidden'), 250);
-});
+if (pageLoader) {
+  document.documentElement.classList.add('is-loading');
+  document.body.classList.add('is-loading');
+
+  const hidePageLoader = () => {
+    window.setTimeout(() => {
+      pageLoader.classList.add('is-hidden');
+      document.documentElement.classList.remove('is-loading');
+      document.body.classList.remove('is-loading');
+    }, 500);
+  };
+
+  if (document.readyState === 'complete') {
+    hidePageLoader();
+  } else {
+    window.addEventListener('load', hidePageLoader, { once: true });
+  }
+}
 
 /* ================================================================
    2. HERO PHOTO — Loading state + fallback

@@ -4,16 +4,24 @@
 ================================================================ */
 
 /* ── PAGE LOADER ── */
+html.is-loading,
+body.is-loading,
+html:has(.page-loader:not(.is-hidden)),
+body:has(.page-loader:not(.is-hidden)) {
+  overflow: hidden;
+}
+
 .page-loader {
   position: fixed;
   inset: 0;
-  z-index: 2000;
+  z-index: 9999;
   display: grid;
   place-content: center;
+  justify-items: center;
   gap: 14px;
   background: var(--bg-base, #0b0c10);
   text-align: center;
-  transition: opacity 0.45s ease, visibility 0.45s ease;
+  transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
 }
 .page-loader.is-hidden {
   opacity: 0;
@@ -525,6 +533,9 @@ body::after {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
+  transform: translateY(-19%) scale(1.42);
+  transform-origin: center center;
   opacity: 1;
   filter: blur(0);
   transition: opacity 0.35s ease, filter 0.35s ease;
