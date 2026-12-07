@@ -101,13 +101,15 @@
 
         <div class="hero-image-wrapper">
           <div class="hero-image-frame">
-            <!-- Ganti src dengan foto asli kamu -->
+            <!-- Versi teroptimasi untuk preview hero (800x800) -->
             <img
-              src="DSC09480.JPG"
+              src="DSC09480-preview.jpg"
               alt="Foto profil Jusril Hamzah"
-              class="hero-photo"
+              class="hero-photo is-loading"
               width="400"
               height="400"
+              decoding="async"
+              fetchpriority="high"
             />
           </div>
           <div class="hero-badge">

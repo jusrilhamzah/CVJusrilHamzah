@@ -4,7 +4,27 @@
 ================================================================ */
 
 /* ================================================================
-   1. NAVBAR — Scrolled class + Active link
+   1. HERO PHOTO — Loading state + fallback
+================================================================ */
+const heroPhoto = document.querySelector('.hero-photo');
+
+if (heroPhoto) {
+  const finishHeroPhoto = () => heroPhoto.classList.remove('is-loading');
+
+  if (heroPhoto.complete) {
+    finishHeroPhoto();
+  } else {
+    heroPhoto.addEventListener('load', finishHeroPhoto, { once: true });
+  }
+
+  heroPhoto.addEventListener('error', () => {
+    heroPhoto.classList.remove('is-loading');
+    heroPhoto.alt = 'Foto profil tidak dapat dimuat';
+  }, { once: true });
+}
+
+/* ================================================================
+   2. NAVBAR — Scrolled class + Active link
 ================================================================ */
 const navbar = document.getElementById('navbar');
 
